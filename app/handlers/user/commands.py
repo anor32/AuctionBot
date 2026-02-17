@@ -2,6 +2,7 @@ from aiogram import Router
 from aiogram.filters import CommandStart, Command
 from  aiogram.types import Message
 from app.keyboards import reply_boards as  rb
+from app.keyboards import inline_boards as ib
 router = Router()
 
 
@@ -19,7 +20,7 @@ start_message ="""Добро пожаловать в автомобильный 
 
 @router.message(CommandStart())
 async def cmd_start(message: Message):
-    await message.answer(start_message,reply_markup=rb.about)
+    await message.answer(start_message,reply_markup=ib.test_board)
 
 
 @router.message(Command('about'))
