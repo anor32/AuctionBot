@@ -20,3 +20,9 @@ async def post_to_channel(callback: CallbackQuery,state: FSMContext):
     )
     await state.clear()
     await callback.message.answer('Пост опубликован')
+
+@callback_router.callback_query(F.data == 'cancel')
+async def cancel_lot_creating(callback: CallbackQuery,state:FSMContext):
+    await callback.message.delete()
+    await callback.message.answer('Создание лота отменено')
+    await state.clear()
