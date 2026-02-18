@@ -13,12 +13,9 @@ async def cmd_start(message: Message):
     await message.answer(get_start_message())
 
 
-@router.message(Command('about'))
-async def cmd_start(message: Message):
-    await message.answer('я создан чтобы любить я бот')
-
 
 @router.message(Command('bet'))
 async def make_bet(message: Message):
     logging.info(message.text)
+    logging.info(message.text.split())
     await message.answer(f' ставка в размере сделана {message.text}')

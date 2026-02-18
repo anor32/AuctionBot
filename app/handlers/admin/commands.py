@@ -68,4 +68,3 @@ async def publish_lot_data(message: Message, state: FSMContext):
         reply_markup=publish_board,
     )
 
-    await state.clear()
