@@ -1,11 +1,12 @@
 from aiogram import Router
 from aiogram.filters import Command
-from aiogram.fsm import state
+
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from app.keyboards.inline_boards import publish_board
 from app.states.admin_states import LotCreation as lotCr
+from app.templates.admin_messages import get_lot_text
 
 admin_router = Router()
 
@@ -55,23 +56,10 @@ async def publish_lot_data(message: Message, state: FSMContext):
 async def publish_lot_data(message: Message, state: FSMContext):
     await state.update_data(end_data=message.text)
     data = await state.get_data()
+    lot_text = get_lot_text(data)
     photo = data['photo'][-1].file_id
 
-    lot_text = f"""
-    <b>НОВЫЙ АУКЦИОН!</b>
 
-     <b>Автомобиль:</b> {data['name']}
-
-    <b>Описание:</b>
-    {data['description']}
-
-     <b>Стартовая цена:</b> {data['start_price']} ₽
-     <b>Минимальный шаг:</b> {data['step_bet']} ₽
-
-     <b>Аукцион проводится до:</b> {data['end_data']}
-
-    #аукцион #авто #{data['name'].replace(' ', '_')}
-    """
 
     await message.answer_photo(
         photo=photo,
