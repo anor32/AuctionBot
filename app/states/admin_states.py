@@ -7,6 +7,6 @@ class LotCreation(StatesGroup):
     photo = State()
     start_price = State()
     step_bet = State()
-    end_data = State()
+    end_date = State()
 
 

@@ -14,7 +14,7 @@ def get_lot_text(data:dict[str:Any])->str:
      <b>Стартовая цена:</b> {data['start_price']} ₽
      <b>Минимальный шаг:</b> {data['step_bet']} ₽
     
-     <b>Аукцион проводится до:</b> {data['end_data']}
+     <b>Аукцион проводится до:</b> {data['end_date']}
     
     #аукцион #авто #{data['name'].replace(' ', '_')}
     """
