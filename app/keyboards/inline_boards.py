@@ -7,6 +7,8 @@ publish_board = InlineKeyboardMarkup(inline_keyboard=[
      InlineKeyboardButton(text='Отменить', callback_data='cancel')]
 ])
 
-betting_board = InlineKeyboardMarkup(inline_keyboard=[
- [InlineKeyboardButton(text='Повысить ставку',url=f"https://t.me/{BOT_NAME}")],
-])
+def create_board_bet(lot_id):
+    betting_board = InlineKeyboardMarkup(inline_keyboard=[
+     [InlineKeyboardButton(text='Повысить ставку',url = f"https://t.me/{BOT_NAME}?start={lot_id}")],
+    ])
+    return betting_board
