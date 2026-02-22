@@ -1,3 +1,5 @@
+from tkinter.tix import Select
+
 from sqlalchemy import select
 
 
@@ -10,13 +12,17 @@ from app.schemes import DtoLotSchema, DtoBetSchema
 
 class DBQueries:
     @staticmethod
-    async def create_lot( data: DtoLotSchema) -> None:
+    async def create_lot( data: DtoLotSchema) -> int:
         async with async_session() as session:
             lot_data = data.model_dump()
             lot_data['status'] = LotStatus.ACTIVE
-            session.add(Lot(**lot_data))
+            lot = Lot(**lot_data)
+            session.add(lot)
+            await session.flush()
+            lot_id = lot.id
             await session.commit()
 
+            return lot_id
     @staticmethod
     async def set_user( user_data: dict) -> None:
         tg_id = user_data['tg_id']
