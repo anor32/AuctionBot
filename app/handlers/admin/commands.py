@@ -6,9 +6,9 @@ from pydantic import ValidationError
 
 from app.keyboards.inline_boards import publish_board
 from app.middlewares.middlewares import PermissionMiddleware
+from app.schemes import LotSchemaState
 from app.states.admin_states import LotCreation as lotCr
 from app.templates.admin_messages import get_lot_text
-from app.schemes import LotSchemaState
 
 admin_router = Router()
 admin_router.message.middleware(PermissionMiddleware())
@@ -103,7 +103,7 @@ async def finish_lot_data(message: Message, state: FSMContext):
         if 'PAST_DATE' in error_msg:
             await message.answer(' Дата должна быть в будущем')
         elif 'YEAR_TOO_HIGH' in error_msg:
-            await message.answer('Год слишком велик')
+            await message.answer('Год слишком большой')
         else:
             await message.answer('Неверный формат. Используйте ДД.ММ.ГГГГ')
 
@@ -111,7 +111,7 @@ async def finish_lot_data(message: Message, state: FSMContext):
     else:
         await state.update_data(end_date=date)
         data = await state.get_data()
-        lot_text = get_lot_text(data)
+        lot_text = await get_lot_text(data)
         photo = data['photo'].file_id
 
         await message.answer_photo(
