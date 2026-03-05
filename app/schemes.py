@@ -4,6 +4,7 @@ from typing import Optional
 from aiogram.types import PhotoSize
 from pydantic import BaseModel, Field, field_validator
 
+
 class LotSchemaState(BaseModel):
     name: Optional[str] = Field(default=None, min_length=3, max_length=30)
     description: Optional[str] = Field(default=None, min_length=3, max_length=200)
@@ -31,12 +32,7 @@ class LotSchemaState(BaseModel):
         return date
 
 
-class Validator:
-    pass
-
-
 class DtoLotSchema(BaseModel):
-
     name: str = Field(default=None, min_length=3, max_length=30)
     description: str = Field(default=None, min_length=3, max_length=200)
     photo: str
@@ -48,4 +44,16 @@ class DtoLotSchema(BaseModel):
 class DtoBetSchema(BaseModel):
     amount: int
     user_id: int
-    lot_id:int
+    lot_id: int
+
+
+class UserSchema(BaseModel):
+    tg_id: int
+    username: Optional[str] = None
+    lot_id: int
+
+
+class BetSchema(BaseModel):
+    lot_id: int
+    user_id: int
+    amount: int
